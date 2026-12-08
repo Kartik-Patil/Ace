@@ -43,6 +43,7 @@ export function EnquiryModal() {
 
   // Form submission states
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submission, setSubmission] = useState<SubmissionDetails | null>(null);
 
@@ -132,12 +133,20 @@ export function EnquiryModal() {
   // Handle Form Submit
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSubmitError(null);
 
     if (!isVerified) {
       if (!otpSent) {
-        handleSendOtp();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailInput && emailRegex.test(emailInput.trim())) {
+          await handleSendOtp();
+          setEmailError("Please verify your email with the 6-digit OTP code to submit.");
+        } else {
+          setEmailError("Please enter a valid email address and verify it with OTP.");
+        }
+      } else {
+        setEmailError("Please verify your email with the 6-digit OTP code to submit.");
       }
-      setEmailError("Please verify your email with the 6-digit OTP code to submit.");
       return;
     }
 
@@ -205,6 +214,7 @@ export function EnquiryModal() {
       setSubmission(result);
     } catch (err) {
       console.error("Enquiry submission failed:", err);
+      setSubmitError("Unable to submit your enquiry right now. Please try again or call our admissions desk.");
     } finally {
       setIsSubmitting(false);
     }
@@ -248,10 +258,10 @@ export function EnquiryModal() {
             </button>
           </div>
 
-          <h2 className="mt-2 text-2xl sm:text-[28px] font-bold text-white font-display tracking-tight leading-none">
+          <h2 className="mt-2 text-[24px] leading-[32px] font-bold text-white font-display tracking-tight">
             Enquire Now
           </h2>
-          <p className="mt-1.5 text-xs sm:text-[13px] text-slate-300 font-normal">
+          <p className="mt-1.5 text-[14px] leading-[20px] text-slate-300 font-normal">
             Tell us a little about yourself and we&apos;ll get back to you.
           </p>
 
@@ -272,11 +282,11 @@ export function EnquiryModal() {
                 <CheckCircle2 className="size-8" />
               </div>
 
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-[12px] leading-[16px] font-bold text-emerald-800">
                 Official Admission Enquiry Registered
               </span>
 
-              <h3 className="text-2xl font-bold font-display text-primary">
+              <h3 className="text-[20px] leading-[28px] font-bold font-display text-primary">
                 Enquiry Submitted!
               </h3>
 
@@ -352,8 +362,16 @@ export function EnquiryModal() {
                     value={emailInput}
                     disabled={isVerified}
                     onChange={(e) => {
-                      setEmailInput(e.target.value);
-                      setEmail(e.target.value);
+                      const val = e.target.value;
+                      setEmailInput(val);
+                      setEmail(val);
+                      if (otpSent) {
+                        setOtpSent(false);
+                        setGeneratedOtp("");
+                        setEnteredOtp("");
+                        setOtpError(null);
+                        setResendTimer(0);
+                      }
                     }}
                     placeholder="Email Address"
                     className="w-full rounded-xl border border-slate-200 bg-white pl-4 pr-24 py-3 text-sm placeholder:text-slate-400 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:bg-slate-50 disabled:opacity-75"
@@ -367,7 +385,7 @@ export function EnquiryModal() {
                       <button
                         type="button"
                         onClick={handleSendOtp}
-                        disabled={isSending}
+                        disabled={isSending || (otpSent && resendTimer > 0)}
                         className="rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition hover:bg-primary disabled:opacity-50"
                       >
                         {isSending ? "Sending..." : otpSent ? "Resend" : "Send OTP"}
@@ -502,6 +520,11 @@ export function EnquiryModal() {
               </div>
 
               {/* Submit Button (matches reference: warm golden orange button) */}
+              {submitError && (
+                <p role="alert" className="text-xs font-medium text-destructive flex items-center gap-1">
+                  <AlertCircle className="size-3.5 shrink-0" /> {submitError}
+                </p>
+              )}
               <div className="pt-2">
                 <button
                   type="submit"

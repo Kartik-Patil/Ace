@@ -56,27 +56,27 @@ function ProgramsPage() {
             <ol className="mt-8 space-y-5">
               {steps.map((s) => (
                 <li key={s.t} className="rounded-2xl border-2 border-slate-200/80 bg-white p-5 shadow-card transition-all duration-300 hover:scale-[1.03] hover:border-[#fdb435] hover:shadow-lift">
-                  <p className="inline-block rounded-lg bg-[#2a2273] px-3.5 py-1.5 font-display font-bold text-[#fdb435]">{s.t}</p>
-                  <p className="mt-2 text-sm text-slate-700">{s.d}</p>
+                  <p className="inline-block rounded-lg bg-[#2a2273] px-3.5 py-1.5 font-display text-[16px] leading-[24px] font-bold text-[#fdb435]">{s.t}</p>
+                  <p className="mt-2 text-[14px] leading-[20px] text-slate-700">{s.d}</p>
                 </li>
               ))}
             </ol>
           </div>
           <div className="flex flex-col gap-6">
             <div className="rounded-2xl border-2 border-slate-200/80 bg-white p-8 text-primary shadow-card transition-all duration-300 hover:scale-[1.02] hover:border-[#fdb435] hover:shadow-lift">
-              <p className="inline-block rounded-lg bg-[#2a2273] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#fdb435]">Boards supported</p>
+              <p className="inline-block rounded-lg bg-[#2a2273] px-3.5 py-1.5 text-[12px] leading-[16px] font-bold uppercase tracking-[0.2em] text-[#fdb435]">Boards supported</p>
               <div className="mt-4 flex flex-wrap gap-3">
-                {boards.map((b) => <span key={b} className="rounded-xl border-2 border-gold px-5 py-3 font-display text-2xl font-semibold text-primary">{b}</span>)}
+                {boards.map((b) => <span key={b} className="rounded-xl border-2 border-gold px-5 py-3 font-display text-[20px] leading-[28px] font-semibold text-primary">{b}</span>)}
               </div>
             </div>
             <div className="rounded-2xl border-2 border-slate-200/80 bg-white p-8 shadow-card transition-all duration-300 hover:scale-[1.02] hover:border-[#fdb435] hover:shadow-lift">
-              <p className="inline-block rounded-lg bg-[#2a2273] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#fdb435]">Why ACE</p>
-              <ul className="mt-4 space-y-3 text-sm">
+              <p className="inline-block rounded-lg bg-[#2a2273] px-3.5 py-1.5 text-[12px] leading-[16px] font-bold uppercase tracking-[0.2em] text-[#fdb435]">Why ACE</p>
+              <ul className="mt-4 space-y-3 text-[14px] leading-[20px]">
                 {["Programs for Classes VIII, IX & X under one roof", "Foundation covering Physics, Chemistry, Maths, Biology & Reasoning", "Morning Math Mastery classes", "Kannada & Hindi language support", "Proven results — see our 2025–26 achievers"].map((x) => (
                   <li key={x} className="flex gap-3"><CheckCircle2 className="size-5 shrink-0 text-success" aria-hidden />{x}</li>
                 ))}
               </ul>
-              <Link to="/results" hash="achievers" className="mt-5 inline-flex items-center gap-1 font-bold text-sky-border">Meet the achievers <ArrowRight className="size-4" aria-hidden /></Link>
+              <Link to="/results" hash="achievers" className="mt-5 inline-flex items-center gap-1 text-[14px] leading-[20px] font-bold text-sky-border">Meet the achievers <ArrowRight className="size-4" aria-hidden /></Link>
             </div>
           </div>
         </div>

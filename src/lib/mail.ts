@@ -16,6 +16,20 @@ interface SendEnquiryPayload {
   program: string;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatClassLabel(studentClass: string): string {
+  const trimmed = studentClass.trim();
+  return /^class\b/i.test(trimmed) ? trimmed : `Class ${trimmed}`;
+}
+
 /**
  * Loads .env directly from the filesystem on demand.
  * This guarantees freshly entered credentials work immediately without needing to restart the Vite server.
@@ -124,6 +138,7 @@ export const sendOtpServerFn = createServerFn({ method: "POST" })
     const transport = await getEmailTransport();
     const logo = await getLogoDetails();
 
+    const safeOtp = escapeHtml(otp);
     const subject = `[ACE Education] Admission Verification Code: ${otp}`;
     const html = `
       <!DOCTYPE html>
@@ -131,7 +146,7 @@ export const sendOtpServerFn = createServerFn({ method: "POST" })
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>${subject}</title>
+        <title>${escapeHtml(subject)}</title>
         <style>
           @keyframes pulseGlow {
             0%, 100% {
@@ -211,7 +226,7 @@ export const sendOtpServerFn = createServerFn({ method: "POST" })
                       </div>
                       
                       <div style="font-size: 48px; font-weight: 900; letter-spacing: 12px; color: #0a1e3d; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; margin: 12px 0 14px; padding-left: 12px; text-shadow: 0 2px 6px rgba(10, 30, 61, 0.1);">
-                        ${otp}
+                        ${safeOtp}
                       </div>
 
                       <div style="display: inline-block; padding: 6px 16px; border-radius: 8px; background: #fef3c7; border: 1px solid #fde68a; font-size: 12px; font-weight: 700; color: #92400e;">
@@ -371,6 +386,16 @@ export const sendEnquiryServerFn = createServerFn({ method: "POST" })
     const logo = await getLogoDetails();
     const officeEmail = process.env["ADMISSIONS_OFFICE_EMAIL"]?.trim() || "admissions@aceEduHub.com";
 
+    const classLabel = formatClassLabel(data.studentClass);
+    const safeRefId = escapeHtml(data.refId);
+    const safeStudentName = escapeHtml(data.studentName);
+    const safeParentName = escapeHtml(data.parentName);
+    const safeEmail = escapeHtml(data.email);
+    const safePhone = escapeHtml(data.phone);
+    const safeClassLabel = escapeHtml(classLabel);
+    const safeBoard = escapeHtml(data.board);
+    const safeProgram = escapeHtml(data.program);
+
     // ── Parent Confirmation Email ──
     const parentSubject = `Enquiry Registered · Ref #${data.refId} | ACE Education Hubballi`;
     const parentHtml = `
@@ -379,7 +404,7 @@ export const sendEnquiryServerFn = createServerFn({ method: "POST" })
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>${parentSubject}</title>
+        <title>${escapeHtml(parentSubject)}</title>
         <style>
           @keyframes pulseGlow {
             0%, 100% { box-shadow: 0 4px 16px rgba(10, 30, 61, 0.08); }
@@ -415,10 +440,10 @@ export const sendEnquiryServerFn = createServerFn({ method: "POST" })
                 <tr>
                   <td style="padding: 16px 32px 32px; color: #334155;">
                     <h2 style="color: #0a1e3d; margin: 0 0 8px; font-size: 22px; font-weight: 800;">
-                      Thank You, ${data.parentName}!
+                      Thank You, ${safeParentName}!
                     </h2>
                     <p style="color: #475569; font-size: 14px; line-height: 1.6; margin: 0 0 20px;">
-                      We have received your admission enquiry for <strong>${data.studentName}</strong>. Our academic counsellor will review the details and reach out within 24 hours.
+                      We have received your admission enquiry for <strong>${safeStudentName}</strong>. Our academic counsellor will review the details and reach out within 24 hours.
                     </p>
 
                     <!-- Details Receipt Table -->
@@ -426,23 +451,23 @@ export const sendEnquiryServerFn = createServerFn({ method: "POST" })
                       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-size: 13px;">
                         <tr style="border-bottom: 1px solid #e2e8f0;">
                           <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Reference ID</td>
-                          <td style="padding: 8px 0; text-align: right; font-weight: 800; color: #0a1e3d; font-family: monospace; font-size: 14px;">${data.refId}</td>
+                          <td style="padding: 8px 0; text-align: right; font-weight: 800; color: #0a1e3d; font-family: monospace; font-size: 14px;">${safeRefId}</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #e2e8f0;">
                           <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Student Name</td>
-                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #0a1e3d;">${data.studentName}</td>
+                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #0a1e3d;">${safeStudentName}</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #e2e8f0;">
                           <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Class &amp; Board</td>
-                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #0a1e3d;">Class ${data.studentClass} · ${data.board}</td>
+                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #0a1e3d;">${safeClassLabel} · ${safeBoard}</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #e2e8f0;">
                           <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Program</td>
-                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #c59b27;">${data.program}</td>
+                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #c59b27;">${safeProgram}</td>
                         </tr>
                         <tr>
                           <td style="padding: 8px 0; color: #64748b; font-weight: 600;">Primary Phone</td>
-                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #0a1e3d;">+91 ${data.phone}</td>
+                          <td style="padding: 8px 0; text-align: right; font-weight: 700; color: #0a1e3d;">+91 ${safePhone}</td>
                         </tr>
                       </table>
                     </div>
@@ -476,7 +501,7 @@ export const sendEnquiryServerFn = createServerFn({ method: "POST" })
     `;
 
     // ── Office Lead Alert Email ──
-    const officeSubject = `[NEW LEAD] ${data.studentName} (Class ${data.studentClass} · ${data.board}) · Ref #${data.refId}`;
+    const officeSubject = `[NEW LEAD] ${data.studentName} (${classLabel} · ${data.board}) · Ref #${data.refId}`;
     const officeHtml = `
       <!DOCTYPE html>
       <html lang="en">
@@ -486,18 +511,18 @@ export const sendEnquiryServerFn = createServerFn({ method: "POST" })
             <span style="background: #0a1e3d; color: #ffffff; font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 4px; text-transform: uppercase;">
               New Admission Lead
             </span>
-            <h2 style="color: #0a1e3d; margin: 10px 0 0; font-size: 22px;">${data.studentName} — Class ${data.studentClass} (${data.board})</h2>
+            <h2 style="color: #0a1e3d; margin: 10px 0 0; font-size: 22px;">${safeStudentName} — ${safeClassLabel} (${safeBoard})</h2>
           </div>
           <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Ref ID:</td><td style="padding: 8px 0; font-weight: bold; font-family: monospace;">${data.refId}</td></tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Student:</td><td style="padding: 8px 0; font-weight: bold;">${data.studentName}</td></tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Parent:</td><td style="padding: 8px 0; font-weight: bold;">${data.parentName}</td></tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Email:</td><td style="padding: 8px 0; font-weight: bold;"><a href="mailto:${data.email}">${data.email}</a></td></tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Phone:</td><td style="padding: 8px 0; font-weight: bold;"><a href="tel:${data.phone}">+91 ${data.phone}</a></td></tr>
-            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Program:</td><td style="padding: 8px 0; font-weight: bold; color: #c59b27;">${data.program}</td></tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Ref ID:</td><td style="padding: 8px 0; font-weight: bold; font-family: monospace;">${safeRefId}</td></tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Student:</td><td style="padding: 8px 0; font-weight: bold;">${safeStudentName}</td></tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Parent:</td><td style="padding: 8px 0; font-weight: bold;">${safeParentName}</td></tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Email:</td><td style="padding: 8px 0; font-weight: bold;"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Phone:</td><td style="padding: 8px 0; font-weight: bold;"><a href="tel:${safePhone}">+91 ${safePhone}</a></td></tr>
+            <tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; color: #64748b;">Program:</td><td style="padding: 8px 0; font-weight: bold; color: #c59b27;">${safeProgram}</td></tr>
           </table>
           <div style="margin-top: 20px; text-align: center;">
-            <a href="https://wa.me/91${data.phone}" style="display: inline-block; background: #25D366; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 13px;">
+            <a href="https://wa.me/91${encodeURIComponent(data.phone)}" style="display: inline-block; background: #25D366; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 13px;">
               WhatsApp Parent Directly
             </a>
           </div>

@@ -82,16 +82,16 @@ function AboutPage() {
         <div className="container-ace">
           {/* Badges */}
           <div className="border-b-2 border-border/80 pb-4">
-            <p className="text-base sm:text-lg font-bold text-muted-foreground flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+            <p className="text-[16px] leading-[24px] font-bold text-muted-foreground flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
               <span className="text-primary font-bold">Established in 2018</span>
-              <span className="text-gold font-black text-lg">|</span>
+              <span className="text-gold font-black">|</span>
               <span className="text-primary font-bold">1000+ Students</span>
             </p>
           </div>
 
           {/* Flowing Narrative Paragraphs */}
-          <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-foreground/90 font-medium text-justify">
-            <p className="text-base sm:text-lg font-semibold text-primary leading-snug border-l-3 border-gold pl-3.5 py-0.5 text-justify">
+          <div className="mt-6 space-y-4 text-[16px] leading-[24px] text-foreground/90 font-medium text-justify">
+            <p className="text-[16px] leading-[24px] font-semibold text-primary border-l-3 border-gold pl-3.5 py-0.5 text-justify">
               At <AceWord /> we believe that every student has the potential to excel when guided with the right knowledge, mentorship and learning environment.
             </p>
             <p>
@@ -110,57 +110,48 @@ function AboutPage() {
 
           {/* ── WHY ACE? Strive List (Noticeable Large Headings, clean bulleted format, no cards) ── */}
           <div className="mt-10 border-t-2 border-border/80 pt-8">
-<<<<<<< HEAD
-            <div>
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-primary flex items-center gap-3">
-                <span className="h-1 w-8 bg-gold inline-block rounded-full" />
-                WHY <AceWord />
-              </h3>
-              <p className="mt-3 text-lg sm:text-xl lg:text-2xl font-bold text-primary/90">
-=======
             <div className="text-center">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-primary text-center">
+              <h2 className="font-display text-[24px] leading-[32px] font-bold uppercase tracking-tight text-primary text-center">
                 WHY <AceWord />
               </h2>
-              <p className="mt-3 text-lg sm:text-xl lg:text-2xl font-bold text-primary/90 text-center">
->>>>>>> c8fd4d4 (day 7 commit)
+              <p className="mt-3 text-[16px] leading-[24px] font-bold text-primary/90 text-center">
                 At <AceWord />, we strive to:
               </p>
             </div>
 
-            <ul className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-foreground/90 font-medium">
+            <ul className="mt-6 space-y-4 text-[16px] leading-[24px] text-foreground/90 font-medium">
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Build Strong Foundations:</strong>{" "}
+                  <strong className="text-primary font-bold text-[16px] leading-[24px]">Build Strong Foundations:</strong>{" "}
                   Develop conceptual understanding in Physics, Chemistry, Mathematics and Biology.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Promote Beyond Classroom Learning:</strong>{" "}
+                  <strong className="text-primary font-bold text-[16px] leading-[24px]">Promote Beyond Classroom Learning:</strong>{" "}
                   Encourage experiential, activity-based and application-oriented learning.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Nurture Essential Skills:</strong>{" "}
+                  <strong className="text-primary font-bold text-[16px] leading-[24px]">Nurture Essential Skills:</strong>{" "}
                   Strengthen communication, analytical thinking, creativity and problem-solving abilities.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Ensure Academic Excellence:</strong>{" "}
+                  <strong className="text-primary font-bold text-[16px] leading-[24px]">Ensure Academic Excellence:</strong>{" "}
                   Provide structured Board Support and Foundation training to improve academic performance.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Develop Confidence:</strong>{" "}
+                  <strong className="text-primary font-bold text-[16px] leading-[24px]">Develop Confidence:</strong>{" "}
                   Help students overcome examination fear through regular assessments, mentoring and personalised guidance.
                 </span>
               </li>
@@ -174,24 +165,24 @@ function AboutPage() {
         <div className="container-ace grid grid-cols-1 gap-6 py-8 sm:grid-cols-3 text-center">
           <Reveal variant="fade-up" delay={0}>
             <div>
-              <p className="font-display text-3xl font-bold text-primary">
+              <p className="font-display text-[24px] leading-[32px] font-bold text-primary">
                 <RollingNumber value="2018" />
               </p>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">Established</p>
+              <p className="mt-1 text-[14px] leading-[20px] font-semibold text-muted-foreground">Established</p>
             </div>
           </Reveal>
           <Reveal variant="fade-up" delay={80}>
             <div>
-              <p className="font-display text-3xl font-bold text-primary">
+              <p className="font-display text-[24px] leading-[32px] font-bold text-primary">
                 <RollingNumber value="1000+" />
               </p>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">Students Guided</p>
+              <p className="mt-1 text-[14px] leading-[20px] font-semibold text-muted-foreground">Students Guided</p>
             </div>
           </Reveal>
           <Reveal variant="fade-up" delay={160}>
             <div>
-              <p className="font-display text-3xl font-bold text-primary">Classes 7, 8, 9 &amp; 10</p>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground"></p>
+              <p className="font-display text-[24px] leading-[32px] font-bold text-primary">Classes 7 to 10</p>
+              <p className="mt-1 text-[14px] leading-[20px] font-semibold text-muted-foreground"></p>
             </div>
           </Reveal>
         </div>

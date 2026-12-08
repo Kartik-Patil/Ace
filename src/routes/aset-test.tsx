@@ -80,7 +80,8 @@ const whyTakeAset = [
       <span>
         Experience the{" "}
         <img
-
+          src="/images/ace-logo.png"
+          alt="ACE"
           className="inline-block h-5 sm:h-6 w-auto align-middle mx-1"
         />{" "}
         Learning Approach
@@ -152,11 +153,7 @@ function AsetTestPage() {
             <div className="text-center mb-6 sm:mb-8">
               <h2
                 id="test-pattern-heading"
-<<<<<<< HEAD
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-display tracking-tight"
-=======
-                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary text-center"
->>>>>>> c8fd4d4 (day 7 commit)
+                className="font-display text-[24px] leading-[32px] font-bold tracking-tight text-primary text-center"
               >
                 Test Pattern
               </h2>
@@ -166,7 +163,7 @@ function AsetTestPage() {
             <div className="w-full overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[620px]">
                 <thead>
-                  <tr className="border-b border-slate-300 text-sm sm:text-base font-bold text-slate-900">
+                  <tr className="border-b border-slate-300 text-[14px] leading-[20px] font-bold text-slate-900">
                     <th scope="col" className="py-3.5 sm:py-4 px-4 sm:px-8 font-bold text-left">
                       Student Category
                     </th>
@@ -184,7 +181,7 @@ function AsetTestPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm sm:text-base">
+                <tbody className="divide-y divide-slate-200 text-[14px] leading-[20px]">
                   {testPatternData.map((row) => (
                     <tr
                       key={row.className}
@@ -219,15 +216,11 @@ function AsetTestPage() {
             <div className="text-center mb-10 sm:mb-14">
               <h2
                 id="why-take-aset-heading"
-<<<<<<< HEAD
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-display tracking-tight"
-=======
-                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary text-center"
->>>>>>> c8fd4d4 (day 7 commit)
+                className="font-display text-[24px] leading-[32px] font-bold tracking-tight text-primary text-center"
               >
                 Why ASET ?
               </h2>
-              <p className="mt-2.5 text-base sm:text-lg font-bold text-[#fdb435]">
+              <p className="mt-2.5 text-[16px] leading-[24px] font-bold text-[#fdb435]">
                 Your Potential Deserves an Opportunity to Excel!
               </p>
             </div>
@@ -238,18 +231,18 @@ function AsetTestPage() {
                 <Reveal key={item.number} variant="fade-up" delay={idx * 40}>
                   <div className="flex items-start gap-4 sm:gap-5">
                     {/* Bold Number matching ACE logo color */}
-                    <span className="font-display text-2xl sm:text-3xl font-black text-[#2a2273] shrink-0 select-none tracking-tight pt-0.5">
+                    <span className="font-display text-[24px] leading-[32px] font-bold text-[#2a2273] shrink-0 select-none tracking-tight pt-0.5">
                       {item.number}
                     </span>
 
                     <div>
                       {/* Title */}
-                      <h3 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                      <h3 className="font-display text-[20px] leading-[28px] font-bold text-slate-900">
                         {item.title}
                       </h3>
 
                       {/* Description */}
-                      <p className="mt-1.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      <p className="mt-1.5 text-[14px] leading-[20px] text-slate-600">
                         {item.description}
                       </p>
                     </div>

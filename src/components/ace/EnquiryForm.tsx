@@ -51,6 +51,7 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
 
   // Form Submission States
   const [errors, setErrors] = useState<Errors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submission, setSubmission] = useState<SubmissionDetails | null>(null);
 
@@ -117,11 +118,20 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
   // Handle final form submit
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSubmitError(null);
+
     if (!isVerified) {
       if (!otpSent) {
-        handleSendOtp();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailInput && emailRegex.test(emailInput.trim())) {
+          await handleSendOtp();
+          setEmailError("Please verify your email with the 6-digit OTP code to submit.");
+        } else {
+          setEmailError("Please enter a valid email address and verify it with OTP.");
+        }
+      } else {
+        setEmailError("Please verify your email with the 6-digit OTP code to submit.");
       }
-      setEmailError("Please verify your email with the 6-digit OTP code to submit.");
       return;
     }
 
@@ -130,11 +140,19 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
     const dataWithEmail = { ...rawData, email };
 
     const res = enquirySchema.safeParse(dataWithEmail);
+    const errs: Errors = {};
     if (!res.success) {
-      const errs: Errors = {};
       for (const issue of res.error.issues) {
         errs[String(issue.path[0])] ??= issue.message;
       }
+    }
+    if (!String(rawData["parentName"] ?? "").trim()) {
+      errs["parentName"] ??= "Please enter parent or guardian name";
+    }
+    if (!String(rawData["program"] ?? "").trim()) {
+      errs["program"] ??= "Choose a program";
+    }
+    if (!res.success || Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
     }
@@ -177,6 +195,7 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
       setSubmission(result);
     } catch (err) {
       console.error("Submission failed:", err);
+      setSubmitError("Unable to submit your enquiry right now. Please try again or call our admissions desk.");
     } finally {
       setIsSubmitting(false);
     }
@@ -190,15 +209,15 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
           <CheckCircle2 className="size-10" aria-hidden />
         </div>
 
-        <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
+        <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[12px] leading-[16px] font-bold uppercase tracking-wider text-emerald-800">
           Official Admission Enquiry Registered
         </span>
 
-        <h3 className="mt-3 font-display text-3xl font-bold text-primary">
+        <h3 className="mt-3 font-display text-[20px] leading-[28px] font-bold text-primary">
           Enquiry Submitted Successfully!
         </h3>
 
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-md text-[14px] leading-[20px] text-muted-foreground">
           Thank you, <strong>{submission.parentName}</strong>. Your enquiry for{" "}
           <strong>{submission.studentName}</strong> has been registered with the admissions desk.
         </p>
@@ -278,11 +297,7 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
   });
 
   return (
-<<<<<<< HEAD
-    <div className="rounded-3xl border-2 border-amber-300/80 bg-white p-5 sm:p-6 shadow-sm">
-=======
     <div className="rounded-3xl border-2 border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:border-[#fdb435]">
->>>>>>> c8fd4d4 (day 7 commit)
       {/* ── Form Header ── */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
         <div className="flex items-center gap-2">
@@ -371,8 +386,16 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
                 disabled={isVerified}
                 value={emailInput}
                 onChange={(e) => {
-                  setEmailInput(e.target.value);
-                  setEmail(e.target.value);
+                  const val = e.target.value;
+                  setEmailInput(val);
+                  setEmail(val);
+                  if (otpSent) {
+                    setOtpSent(false);
+                    setGeneratedOtp("");
+                    setEnteredOtp("");
+                    setOtpError(null);
+                    setResendTimer(0);
+                  }
                 }}
                 placeholder="name@example.com"
                 className={`${fieldClass} mt-0 flex-1`}
@@ -381,10 +404,16 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
                 <button
                   type="button"
                   onClick={handleSendOtp}
-                  disabled={isSending}
+                  disabled={isSending || (otpSent && resendTimer > 0)}
                   className="whitespace-nowrap rounded-xl bg-navy px-3.5 py-2 text-xs font-bold text-white transition hover:bg-primary disabled:opacity-50 shrink-0"
                 >
-                  {isSending ? "Sending..." : otpSent ? "Resend" : "Send OTP"}
+                  {isSending
+                    ? "Sending..."
+                    : otpSent
+                      ? resendTimer > 0
+                        ? `Resend (${resendTimer}s)`
+                        : "Resend"
+                      : "Send OTP"}
                 </button>
               )}
             </div>
@@ -480,6 +509,11 @@ export function EnquiryForm({ defaultProgram = "" }: { defaultProgram?: string }
         </label>
 
         {/* Submit Bar */}
+        {submitError && (
+          <p role="alert" className="text-xs font-medium text-destructive flex items-center gap-1">
+            <AlertCircle className="size-3.5 shrink-0" /> {submitError}
+          </p>
+        )}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100 pt-3">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
 

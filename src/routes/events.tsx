@@ -64,13 +64,13 @@ function EventsPage() {
       <section className="bg-navy-pattern text-navy-foreground py-16 md:py-24">
         <div className="container-ace text-center max-w-3xl mx-auto">
           <div className="fade-up">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 text-xs font-bold text-gold-foreground uppercase tracking-widest shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 text-[12px] leading-[16px] font-bold text-gold-foreground uppercase tracking-widest shadow-sm">
               <Sparkles className="size-3.5" /> Academic Events &amp; Workshops
             </span>
-            <h1 className="mt-5 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-center">
+            <h1 className="mt-5 font-display text-[32px] leading-[40px] font-bold tracking-tight text-center">
               Where Learning Meets <span className="italic text-gold">Action &amp; Discovery</span>
             </h1>
-            <p className="mt-6 text-base sm:text-lg opacity-90 leading-relaxed font-medium text-justify">
+            <p className="mt-6 text-[16px] leading-[24px] opacity-90 font-medium text-justify">
               From scholarship diagnostic drives to hands-on science exhibitions and parent mentoring sessions, explore what is happening at ACE Education.
             </p>
           </div>
@@ -93,33 +93,33 @@ function EventsPage() {
               <div className="group h-full flex flex-col justify-between rounded-3xl border-2 border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5 hover:shadow-lift hover:border-[#fdb435]">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`inline-block rounded-full border px-3 py-1 text-xs font-bold ${ev.badgeColor}`}>
+                    <span className={`inline-block rounded-full border px-3 py-1 text-[12px] leading-[16px] font-bold ${ev.badgeColor}`}>
                       {ev.badge}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 text-[12px] leading-[16px] font-semibold text-muted-foreground">
                       <Clock className="size-3.5" /> {ev.time}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 rounded-xl bg-[#2a2273] px-4 py-2.5 font-display text-xl font-bold text-[#fdb435] shadow-xs">
+                  <h3 className="mt-4 rounded-xl bg-[#2a2273] px-4 py-2.5 font-display text-[20px] leading-[28px] font-bold text-[#fdb435] shadow-xs">
                     {ev.title}
                   </h3>
 
-                  <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                  <div className="mt-3 flex items-center gap-2 text-[12px] leading-[16px] font-semibold text-muted-foreground">
                     <Calendar className="size-4 text-sky-border" />
                     <span>{ev.date}</span>
                   </div>
 
-                  <div className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground">
+                  <div className="mt-1.5 flex items-center gap-2 text-[12px] leading-[16px] text-muted-foreground">
                     <MapPin className="size-4 text-gold" />
                     <span className="truncate">{ev.venue}</span>
                   </div>
 
-                  <p className="mt-4 text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed text-justify">
+                  <p className="mt-4 text-[14px] leading-[20px] text-muted-foreground font-medium text-justify">
                     {ev.desc}
                   </p>
 
-                  <ul className="mt-4 space-y-2 border-t pt-3 text-xs font-semibold text-primary">
+                  <ul className="mt-4 space-y-2 border-t pt-3 text-[12px] leading-[16px] font-semibold text-primary">
                     {ev.highlights.map((h, idx) => (
                       <li key={idx} className="flex items-center gap-2">
                         <Award className="size-3.5 text-gold shrink-0" />
@@ -132,7 +132,7 @@ function EventsPage() {
                 <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                   <a
                     href="#enquire"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-gold transition"
+                    className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-bold text-primary hover:text-gold transition"
                   >
                     Register for Event <ArrowRight className="size-3.5" />
                   </a>
@@ -140,7 +140,7 @@ function EventsPage() {
                     href={contact.whatsappHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-full bg-gold/15 text-gold-foreground px-3.5 py-1 text-xs font-bold hover:bg-gold transition"
+                    className="rounded-full bg-gold/15 text-gold-foreground px-3.5 py-1 text-[12px] leading-[16px] font-bold hover:bg-gold transition"
                   >
                     Enquire Now
                   </a>
@@ -155,23 +155,19 @@ function EventsPage() {
       <section className="bg-secondary/60 py-16 border-y border-border">
         <div className="container-ace flex flex-col items-center gap-6 text-center">
           <div className="max-w-3xl mx-auto">
-            <div className="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-border mb-2">
+            <div className="inline-flex items-center justify-center gap-2 text-[12px] leading-[16px] font-bold uppercase tracking-wider text-sky-border mb-2">
               <Users className="size-4" /> Institutional Seminars
             </div>
-            <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary text-center">
+            <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-tight text-primary text-center">
               Want ACE to host a STEM or Exam Strategy Workshop at your school?
-            </h3>
-<<<<<<< HEAD
-            <p className="mt-2 text-sm text-muted-foreground max-w-xl text-justify">
-=======
-            <p className="mt-3 text-sm text-muted-foreground max-w-xl mx-auto text-center">
->>>>>>> c8fd4d4 (day 7 commit)
+            </h2>
+            <p className="mt-3 text-[16px] leading-[24px] text-muted-foreground max-w-xl mx-auto text-center">
               We conduct custom academic workshops for school students from Classes 7th to 10th on conceptual clarity and exam confidence.
             </p>
           </div>
           <a
             href="/partner"
-            className="rounded-full bg-gold px-7 py-3 font-bold text-gold-foreground transition hover:-translate-y-0.5 hover:shadow-md shrink-0"
+            className="rounded-full bg-gold px-7 py-3 text-[14px] leading-[20px] font-bold text-gold-foreground transition hover:-translate-y-0.5 hover:shadow-md shrink-0"
           >
             Partner with Us
           </a>

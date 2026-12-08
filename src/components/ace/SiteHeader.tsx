@@ -36,6 +36,11 @@ const navAfter: NavItem[] = [
     enabled: false,
   },
   { to: "/results", label: "Results" },
+  {
+    to: "/students-corner",
+    label: "Students Corner",
+    enabled: false,
+  },
   { to: "/partner", label: "Partner with Us" },
 ];
 
@@ -43,7 +48,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
-  const coursesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const coursesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const location = useLocation();
@@ -52,7 +57,15 @@ export function SiteHeader() {
     location.pathname === "/courses" ||
     location.pathname === "/stem-foundation" ||
     location.pathname === "/board-prep" ||
-    location.pathname === "/language-assistance";
+    location.pathname === "/language-assistance" ||
+    location.pathname === "/aset-test";
+
+  // Clean up any pending hover timer on unmount
+  useEffect(() => {
+    return () => {
+      if (coursesTimeoutRef.current) clearTimeout(coursesTimeoutRef.current);
+    };
+  }, []);
 
   // Auto-close dropdowns when route changes
   useEffect(() => {

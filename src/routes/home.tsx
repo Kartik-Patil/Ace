@@ -100,19 +100,19 @@ function HomePage() {
       <section className="bg-navy-pattern text-navy-foreground">
         <div className="container-ace grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
           <div className="fade-up">
-            <p className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-xs font-bold text-gold-foreground uppercase tracking-widest">
+            <p className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-[12px] leading-[16px] font-bold text-gold-foreground uppercase tracking-widest">
               <Sparkles className="size-3.5" aria-hidden /> Admissions Open · {contact.admissionYear}
             </p>
-            <h1 className="mt-6 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.08] text-center">
+            <h1 className="mt-6 font-display text-[32px] leading-[40px] font-bold tracking-tight text-center">
               From Concepts <span className="italic text-gold">to Confidence.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed opacity-90 text-justify">
+            <p className="mt-6 max-w-xl text-[16px] leading-[24px] opacity-90 text-justify">
               At <AceWord dark /> Education, Hubballi, we believe that every student has the potential to excel when guided with the right knowledge, mentorship and learning environment.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#enquire"
-                className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-bold text-gold-foreground transition hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-[14px] leading-[20px] font-bold text-gold-foreground transition hover:-translate-y-0.5"
               >
                 Enquire Now <ArrowRight className="size-4" aria-hidden />
               </a>
@@ -120,7 +120,7 @@ function HomePage() {
                 href={contact.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-navy-foreground/40 px-7 py-3.5 font-bold transition hover:border-gold hover:text-gold"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-navy-foreground/40 px-7 py-3.5 text-[14px] leading-[20px] font-bold transition hover:border-gold hover:text-gold"
               >
                 <Phone className="size-4 text-emerald-400" aria-hidden /> WhatsApp Us
               </a>
@@ -135,10 +135,10 @@ function HomePage() {
               className="rounded-3xl border-4 border-gold/70 object-cover shadow-lift w-full h-auto"
             />
             <div className="absolute -bottom-6 left-6 rounded-2xl border-2 border-slate-200/80 bg-white p-4 text-card-foreground shadow-lift transition-all duration-300 hover:scale-[1.03] hover:border-[#fdb435]">
-              <p className="font-display text-3xl font-bold text-primary">
+              <p className="font-display text-[24px] leading-[32px] font-bold text-primary">
                 <RollingNumber value="500+" />
               </p>
-              <p className="text-xs font-semibold text-muted-foreground">students guided since 2022</p>
+              <p className="text-[12px] leading-[16px] font-semibold text-muted-foreground">students guided since 2022</p>
             </div>
           </div>
         </div>
@@ -149,10 +149,10 @@ function HomePage() {
         <div className="container-ace grid grid-cols-2 gap-6 py-10 sm:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} variant="fade-up" delay={i * 80} className="text-center">
-              <p className="font-display text-4xl font-bold text-primary">
+              <p className="font-display text-[24px] leading-[32px] font-bold text-primary">
                 <RollingNumber value={s.value} />
               </p>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">{s.label}</p>
+              <p className="mt-1 text-[14px] leading-[20px] font-semibold text-muted-foreground">{s.label}</p>
             </Reveal>
           ))}
         </div>
@@ -163,24 +163,24 @@ function HomePage() {
         <div className="w-full">
           {/* Header & Badges */}
           <div className="border-b-2 border-border/80 pb-6 text-center">
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary text-center">
+            <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-tight text-primary text-center">
               About Us – <AceWord /> Education, Hubballi
             </h2>
-            <h3 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary text-center">
+            <h3 className="mt-3 font-display text-[20px] leading-[28px] font-bold tracking-tight text-primary text-center">
               From Concepts <span className="italic text-gold">to Confidence</span>
             </h3>
-            <p className="mt-3 text-base sm:text-lg font-bold text-muted-foreground flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5">
+            <p className="mt-3 text-[16px] leading-[24px] font-bold text-muted-foreground flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5">
               <span className="text-primary font-bold">Established in 2022</span>
-              <span className="text-gold font-black text-lg">|</span>
+              <span className="text-gold font-bold">|</span>
               <span className="text-primary font-bold">500+ Students</span>
-              <span className="text-gold font-black text-lg">|</span>
+              <span className="text-gold font-bold">|</span>
               <span className="text-primary font-bold">Academic Excellence &amp; Beyond Classroom Learning</span>
             </p>
           </div>
 
           {/* Flowing Narrative Paragraphs */}
-          <div className="mt-6 space-y-3.5 text-sm sm:text-base leading-relaxed text-foreground/90 font-medium text-justify">
-            <p className="text-base sm:text-lg font-semibold text-primary leading-snug border-l-3 border-gold pl-3.5 py-0.5 text-justify">
+          <div className="mt-6 space-y-3.5 text-[16px] leading-[24px] text-foreground/90 font-medium text-justify">
+            <p className="text-[16px] leading-[24px] font-semibold text-primary border-l-3 border-gold pl-3.5 py-0.5 text-justify">
               At <AceWord /> Education, Hubballi, we believe that every student has the potential to excel when guided with the right knowledge, mentorship and learning environment.
             </p>
             <p>
@@ -199,54 +199,48 @@ function HomePage() {
 
           {/* ── WHY ACE? Strive List (Noticeable Large Headings, clean bulleted format, no cards) ── */}
           <div className="mt-10 border-t-2 border-border/80 pt-8">
-<<<<<<< HEAD
-            <div>
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-primary flex items-center gap-3">
-                <span className="h-1 w-8 bg-gold inline-block rounded-full" />
-=======
             <div className="text-center">
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-primary text-center">
->>>>>>> c8fd4d4 (day 7 commit)
+              <h2 className="font-display text-[24px] leading-[32px] font-bold uppercase tracking-tight text-primary text-center">
                 WHY <AceWord />
-              </h3>
-              <p className="mt-3 text-lg sm:text-xl lg:text-2xl font-bold text-primary/90 text-center">
+              </h2>
+              <p className="mt-3 text-[16px] leading-[24px] font-bold text-primary/90 text-center">
                 At <AceWord />, we strive to:
               </p>
             </div>
 
-            <ul className="mt-5 space-y-3 text-sm sm:text-base leading-relaxed text-foreground/90 font-medium">
+            <ul className="mt-5 space-y-3 text-[16px] leading-[24px] text-foreground/90 font-medium">
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Build Strong Foundations:</strong>{" "}
+                  <strong className="text-primary font-bold">Build Strong Foundations:</strong>{" "}
                   Develop conceptual understanding in Physics, Chemistry, Mathematics and Biology.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Promote Beyond Classroom Learning:</strong>{" "}
+                  <strong className="text-primary font-bold">Promote Beyond Classroom Learning:</strong>{" "}
                   Encourage experiential, activity-based and application-oriented learning.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Develop Essential Skills:</strong>{" "}
+                  <strong className="text-primary font-bold">Develop Essential Skills:</strong>{" "}
                   Strengthen communication, analytical thinking, creativity and problem-solving abilities.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Ensure Academic Excellence:</strong>{" "}
+                  <strong className="text-primary font-bold">Ensure Academic Excellence:</strong>{" "}
                   Provide structured Board Support and Foundation training to improve academic performance.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="size-2 rounded-full bg-gold shrink-0 mt-2.5" />
                 <span className="text-justify w-full">
-                  <strong className="text-primary font-bold text-base sm:text-lg">Build Confidence:</strong>{" "}
+                  <strong className="text-primary font-bold">Build Confidence:</strong>{" "}
                   Help students overcome examination fear through regular assessments, mentoring and personalised guidance.
                 </span>
               </li>
@@ -267,20 +261,20 @@ function HomePage() {
       {/* ── CTA band ── */}
       <section className="bg-navy-pattern py-16 text-navy-foreground">
         <Reveal variant="zoom-in" className="container-ace flex flex-col items-center gap-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold"><AceWord dark /> Education</p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-center">
+          <p className="text-[12px] leading-[16px] font-bold uppercase tracking-[0.2em] text-gold"><AceWord dark /> Education</p>
+          <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-tight text-center">
             Your Ambition, <span className="italic text-gold">Our Foundation.</span>
           </h2>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-foreground bg-gold px-6 py-2 rounded-full mt-1">
+          <p className="text-[14px] leading-[20px] font-bold uppercase tracking-[0.2em] text-gold-foreground bg-gold px-6 py-2 rounded-full mt-1">
             Explore. Experience. Excel.
           </p>
-          <p className="max-w-xl opacity-85 mt-2">
+          <p className="max-w-xl text-[16px] leading-[24px] opacity-85 mt-2">
             Discover the right programme for your child and take the first step towards stronger concepts, sharper thinking and greater confidence.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-4">
             <a
               href="#enquire"
-              className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-bold text-gold-foreground transition hover:-translate-y-0.5 hover:shadow-card"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-[14px] leading-[20px] font-bold text-gold-foreground transition hover:-translate-y-0.5 hover:shadow-card"
             >
               Enquire Now
             </a>

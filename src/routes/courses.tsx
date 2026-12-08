@@ -11,8 +11,8 @@ import { boards, contact } from "@/data/ace";
 import foundationBanner from "@/assets/foundationpage-banner.png";
 import stemCardImg from "@/assets/STEMfoundationCARD-image.png";
 import boardPrepCardImg from "@/assets/boardprepcard-image.png";
-import langCardImg from "@/assets/languageassistance-card-image.png";
-import mathCardImg from "@/assets/mathmastery-card-image.png";
+// import langCardImg from "@/assets/languageassistance-card-image.png";
+// import mathCardImg from "@/assets/mathmastery-card-image.png";
 
 export const Route = createFileRoute("/courses")({
   head: () => ({
@@ -24,10 +24,24 @@ export const Route = createFileRoute("/courses")({
   component: CoursesPage,
 });
 
-const foundationCards = [
+interface FoundationCard {
+  title: string;
+  classes: string;
+  description: string;
+  image: string;
+  hours: string;
+  tests: string;
+  href: string;
+  isInternal: boolean;
+  subjectsLabel: string;
+  subjects: string;
+  addOns?: string[];
+}
+
+const foundationCards: FoundationCard[] = [
   {
     title: "STEM Foundation",
-    classes: "Class 8, 9 & 10",
+    classes: "Class 9 & 10",
     description:
       "Strengthening fundamental concepts, scientific aptitude, and problem-solving abilities for future success.",
     image: stemCardImg,
@@ -35,10 +49,12 @@ const foundationCards = [
     tests: "25+ Tests",
     href: "/stem-foundation",
     isInternal: true,
+    subjectsLabel: "Subjects",
+    subjects: "Science, Mathematics and STEM enrichment",
   },
   {
     title: "BOARD Prep",
-    classes: "Class 7, 8, 9 & 10",
+    classes: "Class 7 to 10",
     description:
       "Systematic syllabus coverage, concept reinforcement, and targeted assessments to excel in school boards.",
     image: boardPrepCardImg,
@@ -46,16 +62,19 @@ const foundationCards = [
     tests: "30+ Tests",
     href: "/board-prep",
     isInternal: true,
+    subjectsLabel: "Subjects",
+    subjects: "Physics, Chemistry, Maths, Biology",
+    addOns: [
+      "- SST + English Grammar",
+      "- Languages (Kannada + Hindi)",
+    ],
   },
+  /*
   {
     title: "Language Assistance",
     classes: "Class 8, 9 & 10 · Kannada & Hindi",
     description:
-<<<<<<< HEAD
       "Dedicated Hindi and Kannada language mentoring to improve comprehension, reading, and writing skills.",
-=======
-      "Dedicated language mentoring to improve comprehension, reading, and writing skills.",
->>>>>>> c8fd4d4 (day 7 commit)
     image: langCardImg,
     hours: "60+ Hours",
     tests: "10+ Tests",
@@ -73,6 +92,7 @@ const foundationCards = [
     href: "#enquire",
     isInternal: false,
   },
+  */
 ];
 
 function CoursesPage() {
@@ -91,19 +111,11 @@ function CoursesPage() {
       </section>
 
       {/* ── Flagship programmes ── */}
-      <section id="programmes" className="container-ace scroll-mt-24 py-16 sm:py-20">
+      <section id="programmes" className="container-ace scroll-mt-24 py-10 sm:py-12">
         <Reveal variant="fade-up">
           <div className="w-full">
-<<<<<<< HEAD
-            <h2 className="text-3xl font-semibold text-primary md:text-4xl lg:text-5xl">
-=======
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary text-center">
->>>>>>> c8fd4d4 (day 7 commit)
-              Foundation
-            </h2>
-
-            <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-muted-foreground font-medium text-justify">
-              <p className="font-semibold text-primary italic border-l-4 border-gold pl-4 py-1 text-lg sm:text-xl">
+            <div className="space-y-4 text-[16px] leading-[24px] text-muted-foreground font-medium text-justify">
+              <p className="font-semibold text-primary italic border-l-4 border-gold pl-4 py-1 text-[16px] leading-[24px]">
                 “Motivation is the Spark. Discipline is the Journey. Excellence is the Destination.”
               </p>
               <p>
@@ -121,114 +133,103 @@ function CoursesPage() {
             </div>
           </div>
         </Reveal>
-        {/* ── 4 Course Cards (STEM, Board, Language, Maths Mastery) ── */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* ── 2 Square Course Cards (STEM, Board) centered ── */}
+        <div className="mt-8 mx-auto max-w-5xl grid gap-6 sm:grid-cols-2">
           {foundationCards.map((card, idx) => {
             const cardInner = (
               <>
-                <div className="flex flex-col">
-                  {/* Top Illustration Banner */}
-<<<<<<< HEAD
-                  <div className="w-full bg-white border-b-2 border-gold/40 overflow-hidden">
-=======
-                  <div className="w-full bg-white border-b border-slate-200/80 overflow-hidden">
->>>>>>> c8fd4d4 (day 7 commit)
-                    <img
-                      src={card.image}
-                      alt={card.title}
-                      width={750}
-                      height={446}
-                      className="w-full h-auto block object-cover transition-transform duration-300 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
+                {/* Top Illustration Banner */}
+                <div className="w-full bg-white border-b border-slate-200/80 overflow-hidden p-3">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    width={750}
+                    height={446}
+                    className="mx-auto h-36 sm:h-40 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
 
-                  {/* Card Content Body */}
-                  <div className="p-6 flex flex-col flex-1">
-<<<<<<< HEAD
-                    <h3 className="font-display text-xl sm:text-2xl font-extrabold text-gold tracking-tight transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm sm:text-base font-bold text-white">
+                {/* Card Content Body */}
+                <div className="p-4 sm:p-5 flex flex-col flex-1 gap-3">
+                  <h3 className="rounded-lg bg-[#2a2273] px-4 py-2 font-display text-[20px] leading-[28px] font-bold text-[#fdb435] tracking-tight text-center shadow-xs transition-colors">
+                    {card.title}
+                  </h3>
+
+                  <div className="space-y-1">
+                    <p className="text-[14px] leading-[20px] font-bold text-primary">
                       {card.classes}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-white/90 font-medium text-justify">
-=======
-                    <h3 className="rounded-xl bg-[#2a2273] px-4 py-2.5 font-display text-xl sm:text-2xl font-extrabold text-[#fdb435] tracking-tight text-center shadow-xs transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="mt-3 text-sm sm:text-base font-bold text-primary">
-                      {card.classes}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-700 font-medium text-justify">
->>>>>>> c8fd4d4 (day 7 commit)
+                    <p className="text-[14px] leading-[20px] text-slate-700 font-medium">
                       {card.description}
                     </p>
+                  </div>
 
-                    {/* Mode Badges */}
-                    <div className="mt-5 flex flex-col items-start gap-2">
-<<<<<<< HEAD
-                      <span className="inline-flex items-center rounded-full bg-white/10 border border-white/20 px-3.5 py-1 text-xs font-semibold text-white">
-                        Classroom
-                      </span>
-                      <span className="inline-flex items-center rounded-full bg-white/10 border border-white/20 px-3.5 py-1 text-xs font-semibold text-white">
-=======
-                      <span className="inline-flex items-center rounded-full bg-[#2a2273]/5 border border-[#2a2273]/20 px-3.5 py-1 text-xs font-semibold text-primary">
-                        Classroom Learning
-                      </span>
-                      <span className="inline-flex items-center rounded-full bg-[#2a2273]/5 border border-[#2a2273]/20 px-3.5 py-1 text-xs font-semibold text-primary">
->>>>>>> c8fd4d4 (day 7 commit)
-                        Offline
-                      </span>
+                  {/* Mode Badges (inline row to keep card compact & square) */}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center rounded-full bg-[#2a2273]/5 border border-[#2a2273]/20 px-3 py-0.5 text-[12px] leading-[16px] font-semibold text-primary">
+                      Classroom Learning
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-[#2a2273]/5 border border-[#2a2273]/20 px-3 py-0.5 text-[12px] leading-[16px] font-semibold text-primary">
+                      Year Long
+                    </span>
+
+                  </div>
+
+                  {/* Subjects & Add-ons */}
+                  <div
+                    className={`rounded-lg border border-slate-200/80 bg-slate-50/70 p-3 text-[14px] leading-[20px] flex-1 ${card.addOns && card.addOns.length > 0
+                      ? "grid gap-3 sm:grid-cols-2"
+                      : ""
+                      }`}
+                  >
+                    <div>
+                      <p className="font-bold text-primary">{card.subjectsLabel}:</p>
+                      <p className="mt-0.5 text-slate-700 font-medium">{card.subjects}</p>
                     </div>
+                    {card.addOns && card.addOns.length > 0 && (
+                      <div className="border-t sm:border-t-0 sm:border-l border-slate-200/80 pt-2 sm:pt-0 sm:pl-3">
+                        <p className="font-bold text-primary">Add ons</p>
+                        <ul className="mt-0.5 space-y-0.5 text-slate-700 font-medium">
+                          {card.addOns.map((opt) => (
+                            <li key={opt}>{opt}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 {/* Card Bottom / Footer */}
-                <div className="px-6 pb-6 pt-0">
-<<<<<<< HEAD
-                  <hr className="mb-4 border-t border-white/15" />
-                  <div className="flex items-center gap-4 text-sm sm:text-base font-bold text-white">
-                    <span>{card.hours}</span>
-                    <span>{card.tests}</span>
-                  </div>
-                  <div className="mt-4 flex items-center gap-1.5 text-sm sm:text-base font-bold text-gold transition-all duration-300 group-hover:text-white">
-=======
-                  <hr className="mb-4 border-t border-slate-200/80" />
-                  <div className="flex items-center gap-4 text-sm sm:text-base font-bold text-primary">
-                    <span>{card.hours}</span>
-                    <span>{card.tests}</span>
-                  </div>
-                  <div className="mt-4 flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#2a2273] transition-all duration-300 group-hover:text-[#d97706]">
->>>>>>> c8fd4d4 (day 7 commit)
-                    <span>View programme</span>
-                    <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+                <div className="px-4 sm:px-5 pb-4 pt-0">
+                  <hr className="mb-3 border-t border-slate-200/80" />
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 text-[14px] leading-[20px] font-bold text-primary">
+                      <span>{card.hours}</span>
+                      <span>{card.tests}</span>
+                    </div>
+                    <div className="flex items-center gap-1 text-[14px] leading-[20px] font-bold text-[#2a2273] transition-all duration-300 group-hover:text-[#d97706] shrink-0">
+                      <span>View programme</span>
+                      <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+                    </div>
                   </div>
                 </div>
               </>
             );
 
             return (
-              <Reveal key={card.title} variant="fade-up" delay={idx * 100}>
+              <Reveal key={card.title} variant="fade-up" delay={idx * 100} className="h-full">
                 {card.isInternal ? (
                   <Link
                     to={card.href}
-<<<<<<< HEAD
-                    className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-gold/50 bg-navy-pattern text-navy-foreground shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-lift text-left"
-=======
-                    className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-slate-200/80 bg-white text-slate-700 shadow-card transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5 hover:border-[#fdb435] hover:shadow-lift text-left"
->>>>>>> c8fd4d4 (day 7 commit)
+                    className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border-2 border-slate-200/80 bg-white text-slate-700 shadow-card transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:border-[#fdb435] hover:shadow-lift text-left"
                   >
                     {cardInner}
                   </Link>
                 ) : (
                   <a
                     href={card.href}
-<<<<<<< HEAD
-                    className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-gold/50 bg-navy-pattern text-navy-foreground shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-lift text-left"
-=======
-                    className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-slate-200/80 bg-white text-slate-700 shadow-card transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5 hover:border-[#fdb435] hover:shadow-lift text-left"
->>>>>>> c8fd4d4 (day 7 commit)
+                    className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border-2 border-slate-200/80 bg-white text-slate-700 shadow-card transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:border-[#fdb435] hover:shadow-lift text-left"
                   >
                     {cardInner}
                   </a>

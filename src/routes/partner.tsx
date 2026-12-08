@@ -69,10 +69,10 @@ function PartnerPage() {
         <div className="container-ace text-center max-w-3xl mx-auto">
           <div className="fade-up">
 
-            <h1 className="mt-5 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-center">
+            <h1 className="mt-5 font-display text-[32px] leading-[40px] font-bold tracking-tight text-center">
               Partner with <span className="italic text-gold">ACE Education</span>
             </h1>
-            <p className="mt-6 text-base sm:text-lg opacity-90 leading-relaxed font-medium text-justify">
+            <p className="mt-6 text-[16px] leading-[24px] opacity-90 font-medium text-justify">
               We collaborate with forward-thinking schools, educators, and academic institutions across North Karnataka to build deep conceptual learning ecosystems.
             </p>
           </div>
@@ -97,20 +97,20 @@ function PartnerPage() {
               <Reveal key={tr.title} variant="fade-up" delay={i * 90}>
                 <div className="h-full rounded-3xl border-2 border-slate-200/80 bg-white p-7 shadow-card transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1.5 hover:border-[#fdb435] hover:shadow-lift flex flex-col justify-between">
                   <div>
-                    <h3 className="flex items-center gap-3 rounded-xl bg-[#2a2273] px-4 py-2.5 font-display text-xl font-bold text-[#fdb435] shadow-xs">
+                    <h3 className="flex items-center gap-3 rounded-xl bg-[#2a2273] px-4 py-2.5 font-display text-[20px] leading-[28px] font-bold text-[#fdb435] shadow-xs">
                       <Icon className="size-5 shrink-0 text-[#fdb435]" aria-hidden />
                       <span>{tr.title}</span>
                     </h3>
 
-                    <p className="mt-3 text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed text-justify">
+                    <p className="mt-3 text-[14px] leading-[20px] text-muted-foreground font-medium text-justify">
                       {tr.desc}
                     </p>
 
                     <div className="mt-6 border-t border-border pt-4">
-                      <p className="text-xs font-bold uppercase tracking-wider text-primary mb-3">
+                      <p className="text-[12px] leading-[16px] font-bold uppercase tracking-wider text-primary mb-3">
 
                       </p>
-                      <ul className="space-y-2 text-xs text-muted-foreground font-semibold">
+                      <ul className="space-y-2 text-[12px] leading-[16px] text-muted-foreground font-semibold">
                         {tr.benefits.map((b, idx) => (
                           <li key={idx} className="flex items-start gap-2">
                             <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -124,7 +124,7 @@ function PartnerPage() {
                   <div className="mt-8 pt-4 border-t border-border">
                     <a
                       href="#partner-form"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-gold transition"
+                      className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-bold text-primary hover:text-gold transition"
                     >
                       Express Interest <ArrowRight className="size-3.5" />
                     </a>
@@ -141,13 +141,13 @@ function PartnerPage() {
         <div className="container-ace max-w-2xl mx-auto">
           <div className="rounded-3xl border-2 border-slate-200/80 bg-white p-8 sm:p-10 shadow-lift transition-all duration-300 hover:border-[#fdb435]">
             <div className="text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[12px] leading-[16px] font-bold text-primary uppercase tracking-wider">
                 <ShieldCheck className="size-3.5" /> Official Institutional Desk
               </span>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary text-center">
+              <h2 className="mt-3 font-display text-[24px] leading-[32px] font-bold tracking-tight text-primary text-center">
                 Initiate a Partnership Conversation
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-muted-foreground text-justify">
+              <p className="mt-2 text-[14px] leading-[20px] text-muted-foreground text-justify">
                 Our academic leadership will schedule an in-person or virtual consultation with your school principal or trustee board.
               </p>
             </div>
@@ -155,8 +155,8 @@ function PartnerPage() {
             {submitted ? (
               <div className="mt-8 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center text-emerald-900">
                 <CheckCircle2 className="size-10 text-emerald-600 mx-auto" />
-                <h3 className="mt-3 text-lg font-bold">Proposal Request Received</h3>
-                <p className="mt-1 text-xs text-emerald-700">
+                <h3 className="mt-3 text-[20px] leading-[28px] font-bold">Proposal Request Received</h3>
+                <p className="mt-1 text-[12px] leading-[16px] text-emerald-700">
                   Thank you for reaching out. The ACE Institutional Relations team will contact you within 24 hours.
                 </p>
               </div>

@@ -4,46 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@font-face {
-  font-family: "CalibriDigits";
-  src: local("Calibri"), local("Calibri Regular"), local("Calibri-Regular");
-  font-weight: 100 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
-@font-face {
-  font-family: "CalibriDigits";
-  src: local("Calibri Bold"), local("Calibri-Bold"), local("Calibri");
-  font-weight: 600 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
-@font-face {
-  font-family: "CalibriDigits";
-  src: local("Calibri Italic"), local("Calibri-Italic"), local("Calibri");
-  font-weight: 100 500;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
-@font-face {
-  font-family: "CalibriDigits";
-  src: local("Calibri Bold Italic"), local("Calibri-BoldItalic"), local("Calibri Bold"), local("Calibri-Bold"), local("Calibri");
-  font-weight: 600 900;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
 @theme inline {
-  --font-display: "CalibriDigits", "Carlito", "Cormorant", Georgia, serif;
-  --font-sans: "CalibriDigits", "Carlito", "Niramit", system-ui, sans-serif;
-  --font-mono: "CalibriDigits", "Carlito", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-mono: "Montserrat", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -122,10 +86,29 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 {
+  h1 {
     font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
   :focus-visible {
@@ -191,26 +174,6 @@ body {
 h1, h2, h3, h4, h5, h6, .font-display {
   font-family: var(--font-display);
 }
-
-/* ── Cormorant and Niramit Font Utilities ── */
-.cormorant {
-  font-family: "CalibriDigits", "Carlito", "Cormorant", serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-}
-
-.niramit-extralight { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 200; font-style: normal; }
-.niramit-light { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 300; font-style: normal; }
-.niramit-regular { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 400; font-style: normal; }
-.niramit-medium { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 500; font-style: normal; }
-.niramit-semibold { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 600; font-style: normal; }
-.niramit-bold { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 700; font-style: normal; }
-.niramit-extralight-italic { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 200; font-style: italic; }
-.niramit-light-italic { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 300; font-style: italic; }
-.niramit-regular-italic { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 400; font-style: italic; }
-.niramit-medium-italic { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 500; font-style: italic; }
-.niramit-semibold-italic { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 600; font-style: italic; }
-.niramit-bold-italic { font-family: "CalibriDigits", "Carlito", "Niramit", sans-serif; font-weight: 700; font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

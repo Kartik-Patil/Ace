@@ -8,6 +8,7 @@ export function SafeImage({ fallback, onError, ...img }: Props) {
   const ref = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    setFailed(false);
     const el = ref.current;
     if (el && el.complete && el.naturalWidth === 0) setFailed(true);
   }, [img.src]);
