@@ -205,30 +205,6 @@ const stemApproachSteps = [
   },
 ];
 
-const testimonials = [
-  {
-    initials: "PN",
-    name: "Pranav Nadgir",
-    role: "FSnT 10 Student",
-    quote:
-      "FSnT classes surely kept me far ahead of my classmates at school. One just cannot fully appreciate the amount of knowledge you acquire at the FSnT program. They also give the skills to make effective use of this acquired knowledge. The teachers are always ready to help you with your doubts, even if it is completely out of portions. Overall it helps you build a great platform for your future studies and endeavors.",
-  },
-  {
-    initials: "SR",
-    name: "Sujay R",
-    role: "FSnT 10 Student",
-    quote:
-      "I am delighted to be a part of the FSnT10 program. It is indeed a foundation for science and technology. Most of the syllabus is out of the box, with respect to ICSE, nevertheless it is based on school syllabus. The faculty has helped me so much. They pick up whenever I call them. They arrange a doubt clarification class on request. They strictly abide by the time table of lectures as mentioned in the information booklet provided to us at the beginning of the program.",
-  },
-  {
-    initials: "PJ",
-    name: "Pavan J",
-    role: "FSnT 10 Student",
-    quote:
-      "FSnT classes surely kept me far ahead of my classmates at school. One just cannot fully appreciate the amount of knowledge you acquire at the FSnT program. They also give the skills to make effective use of this acquired knowledge. The teachers are always ready to help you with your doubts, even if it is completely out of portions. Overall it helps you build a great platform for your future studies and endeavors.",
-  },
-];
-
 function StemFoundationPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -485,49 +461,19 @@ function StemFoundationPage() {
         </Reveal>
       </section>
 
-      {/* ── Testimonials (Student Voices) ── */}
+      {/* ── Testimonials ── */}
       <section className="border-t border-slate-100 bg-slate-50/60 py-12 sm:py-16">
         <div className="container-ace">
           <Reveal variant="fade-up">
-            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-3">
-
+            <div className="mx-auto mb-8 max-w-3xl space-y-3 text-center sm:mb-10">
               <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-tight text-primary text-center">
-                What our <span className="text-[#fdb435]">students say</span>
+                Student <span className="text-[#fdb435]">Testimonials</span>
               </h2>
             </div>
-
-            <div className="grid gap-6 md:grid-cols-3 w-full">
-              {testimonials.map((t, idx) => (
-                <Reveal key={t.name} variant="fade-up" delay={idx * 80} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-2xl border-2 border-slate-200/80 bg-white p-6 sm:p-7 shadow-md transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:border-[#fdb435] hover:shadow-lift">
-                    <div>
-                      <span
-                        aria-hidden
-                        className="block font-display text-[32px] leading-[40px] font-bold text-[#fdb435] select-none"
-                      >
-                        &ldquo;
-                      </span>
-                      <p className="mt-2 text-[14px] leading-[20px] text-slate-700 font-medium text-justify">
-                        {t.quote}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-200/80 flex items-center gap-3.5">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#2a2273] font-display text-[14px] leading-[20px] font-bold text-[#fdb435] shadow-xs">
-                        {t.initials}
-                      </span>
-                      <div>
-                        <p className="font-display text-[14px] leading-[20px] font-bold text-primary">
-                          {t.name}
-                        </p>
-                        <p className="text-[12px] leading-[16px] font-semibold text-slate-500">
-                          {t.role}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
+            <div className="mx-auto max-w-3xl rounded-2xl border-2 border-slate-200/80 bg-white px-6 py-10 text-center shadow-md sm:px-8">
+              <p className="font-display text-lg font-bold text-primary">
+                Testimonials coming soon
+              </p>
             </div>
           </Reveal>
         </div>
