@@ -205,6 +205,27 @@ const stemApproachSteps = [
   },
 ];
 
+const testimonials = [
+  {
+    initials: "AS",
+    name: "Aarav Sharma",
+    quote:
+      "The hands-on activities made science concepts easier to understand and encouraged me to ask more questions.",
+  },
+  {
+    initials: "MR",
+    name: "Meera Rao",
+    quote:
+      "I enjoyed exploring new ideas, working through challenges and learning how classroom concepts apply in real life.",
+  },
+  {
+    initials: "VK",
+    name: "Vihaan Kulkarni",
+    quote:
+      "The programme helped me think through problems step by step and feel more confident about learning STEM.",
+  },
+];
+
 function StemFoundationPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -469,11 +490,32 @@ function StemFoundationPage() {
               <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-tight text-primary text-center">
                 Student <span className="text-[#fdb435]">Testimonials</span>
               </h2>
-            </div>
-            <div className="mx-auto max-w-3xl rounded-2xl border-2 border-slate-200/80 bg-white px-6 py-10 text-center shadow-md sm:px-8">
-              <p className="font-display text-lg font-bold text-primary">
-                Testimonials coming soon
+              <p className="text-sm font-medium text-slate-500">
+                Illustrative sample testimonials — these are not real student reviews.
               </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {testimonials.map((testimonial) => (
+                <article
+                  key={testimonial.name}
+                  className="flex h-full flex-col justify-between rounded-2xl border-2 border-slate-200/80 bg-white p-6 shadow-md"
+                >
+                  <p className="text-sm font-medium leading-6 text-slate-700">
+                    “{testimonial.quote}”
+                  </p>
+                  <div className="mt-6 flex items-center gap-3 border-t border-slate-200/80 pt-4">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-11 shrink-0 place-items-center rounded-full bg-[#2a2273] font-display text-sm font-bold text-[#fdb435]"
+                    >
+                      {testimonial.initials}
+                    </span>
+                    <p className="font-display text-sm font-bold text-primary">
+                      {testimonial.name}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
           </Reveal>
         </div>
